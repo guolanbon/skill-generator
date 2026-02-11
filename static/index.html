@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Generator</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Skill Generator</h1>
+        <p class="subtitle">Create and modify CLI skills with AI assistance</p>
+    </header>
+
+    <nav class="tab-bar">
+        <button class="tab active" data-tab="create">Create</button>
+        <button class="tab" data-tab="modify">Modify</button>
+    </nav>
+
+    <main class="container">
+        <!-- Create Panel -->
+        <section id="panel-create" class="panel active">
+            <div class="form-group">
+                <label for="create-name">Skill Name</label>
+                <input type="text" id="create-name" placeholder="my-new-skill" maxlength="64">
+                <span class="hint" id="create-name-hint">Hyphen-case: lowercase letters, digits, hyphens only</span>
+            </div>
+
+            <div class="form-group">
+                <label for="create-desc">Description</label>
+                <textarea id="create-desc" rows="5" maxlength="2000"
+                    placeholder="Describe what this skill should do, when it should be triggered, and its core capabilities..."></textarea>
+                <span class="char-count"><span id="create-desc-count">0</span> / 2000</span>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Reference Files <span class="optional">(optional)</span></label>
+                <div class="drop-zone" id="create-drop-zone">
+                    <p>Drop files here or click to browse</p>
+                    <p class="hint">Supported: .txt .md .pdf .docx .py .js .json .yaml .csv</p>
+                    <input type="file" id="create-file-input" multiple hidden>
+                </div>
+                <ul class="file-list" id="create-file-list"></ul>
+            </div>
+
+            <div class="form-group options-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="create-scripts" checked> Include scripts/ directory
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="create-references" checked> Include references/ directory
+                </label>
+            </div>
+
+            <button class="btn primary" id="btn-generate" disabled>Generate Skill</button>
+            <div class="progress-msg" id="create-progress"></div>
+        </section>
+
+        <!-- Modify Panel -->
+        <section id="panel-modify" class="panel">
+            <div class="form-group">
+                <label for="modify-source">Source Skill</label>
+                <div class="select-row">
+                    <select id="modify-source">
+                        <option value="">-- Select a skill --</option>
+                    </select>
+                    <button class="btn small" id="btn-refresh-skills">Refresh</button>
+                </div>
+            </div>
+
+            <div class="skill-preview" id="modify-preview" hidden>
+                <div class="preview-header">
+                    <strong id="preview-name"></strong>
+                    <span class="badge" id="preview-files"></span>
+                </div>
+                <p id="preview-desc"></p>
+                <details>
+                    <summary>Show SKILL.md content</summary>
+                    <pre id="preview-content"></pre>
+                </details>
+            </div>
+
+            <div class="form-group">
+                <label for="modify-desc">Modification Description</label>
+                <textarea id="modify-desc" rows="5" maxlength="2000"
+                    placeholder="Describe the changes you want to make to this skill..."></textarea>
+                <span class="char-count"><span id="modify-desc-count">0</span> / 2000</span>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Additional Files <span class="optional">(optional)</span></label>
+                <div class="drop-zone" id="modify-drop-zone">
+                    <p>Drop files here or click to browse</p>
+                    <p class="hint">Supported: .txt .md .pdf .docx .py .js .json .yaml .csv</p>
+                    <input type="file" id="modify-file-input" multiple hidden>
+                </div>
+                <ul class="file-list" id="modify-file-list"></ul>
+            </div>
+
+            <div class="form-group">
+                <label for="modify-suffix">New Skill Suffix</label>
+                <input type="text" id="modify-suffix" placeholder="v2" maxlength="30">
+                <span class="hint" id="modify-suffix-preview">New name: [select a skill first]</span>
+            </div>
+
+            <button class="btn primary" id="btn-modify" disabled>Generate Modified Skill</button>
+            <div class="progress-msg" id="modify-progress"></div>
+        </section>
+
+        <!-- Output Panel -->
+        <section id="output-panel" class="output-panel" hidden>
+            <h2>Generation Result</h2>
+            <div class="result-header">
+                <span class="status-badge" id="result-status"></span>
+                <span id="result-name"></span>
+            </div>
+
+            <div class="result-detail">
+                <p><strong>Output Path:</strong> <code id="result-path"></code></p>
+                <p class="token-info" id="result-token-info"></p>
+            </div>
+
+            <div class="result-files">
+                <h3>Files Created</h3>
+                <ul id="result-file-list"></ul>
+            </div>
+
+            <div class="result-validation">
+                <h3>Validation</h3>
+                <p id="result-validation-msg"></p>
+                <ul id="result-warnings"></ul>
+            </div>
+
+            <div class="result-preview">
+                <h3>File Preview</h3>
+                <div class="preview-tabs" id="preview-file-tabs"></div>
+                <pre id="result-file-preview"></pre>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
