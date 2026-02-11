@@ -1,6 +1,23 @@
 # Skill Generator
 
-轻量的应用，用于通过 DeepSeek (兼容 OpenAI 接口) 生成或修改 CLI skill 文件夹。
+轻量的应用，用于通过 DeepSeek (兼容 OpenAI 接口) 生成或修改 skill 文件夹。
+
+注意：本项目处于初级阶段 — 等待最终结果时没有进度提示；结束后，上传文件无法在应用内预览内容。以上问题不影响使用。
+
+## 功能介绍
+
+### 基本功能
+#### 通过自然语言或文件资料直接生成 skill 文件夹结构。
+- 上传的文件类型支持".txt", ".md", ".pdf", ".docx", ".py", ".js", ".json", ".yaml", ".yml", ".csv", ".ts", ".html", ".css"。
+- 如果上传文件过大或过多，会自动分段处理，逐步总结为核心内容后生成 skill。
+- 生成的skill文件夹在./output中。
+- skill文件夹中包括references、scripts、SKILL.md和README.md文件。
+![alt text](image.png)
+
+#### 修改已有 skill：调整描述、示例、参数等。
+- 需要修改的 skill ，应该放在./output文件夹中，网页端可以refresh并选择
+- 默认或主动添加修改后的skill后缀，避免覆盖原有文件。
+![alt text](image-1.png)
 
 ## 🚀 一键启动 (Windows)
 
