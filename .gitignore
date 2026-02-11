@@ -1,6 +1,6 @@
+﻿/.venv/
 /venv/
-/.env
+.env
 /tmpclaude-6921-cwd/
 /output/*
 !/output/.gitkeep
-*.tmp
