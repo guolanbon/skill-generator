@@ -12,12 +12,12 @@
 - 如果上传文件过大或过多，会自动分段处理，逐步总结为核心内容后生成 skill。
 - 生成的skill文件夹在./output中。
 - skill文件夹中包括references、scripts、SKILL.md和README.md文件。
-![alt text](image.png)
+![alt text](skill_gen.png)
 
 #### 修改已有 skill：调整描述、示例、参数等。
 - 需要修改的 skill ，应该放在./output文件夹中，网页端可以refresh并选择
 - 默认或主动添加修改后的skill后缀，避免覆盖原有文件。
-![alt text](image-1.png)
+![alt text](skill_modify.png)
 
 ## 🚀 一键启动 (Windows)
 
